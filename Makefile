@@ -581,29 +581,52 @@ else ifeq ($(TARGET_WEB),1)
   CC_CHECK := $(CC) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) -Wall -Wextra -Wno-format-security $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -s USE_SDL=2
   CFLAGS := $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing -fwrapv -s USE_SDL=2
 
-else ifeq ($(TARGET_SWITCH),1)
-  VERSION_CFLAGS += -DUSE_GLES -DTARGET_SWITCH
-
-  CC_CHECK := $(CC) $(NXARCH) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) \
-               -Wall -Wextra -Wno-format-security \
-               -Wno-incompatible-pointer-types \
-               $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -D__SWITCH__=1
-
-  CFLAGS   := $(NXARCH) $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) \
-               $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing \
-               -ftls-model=local-exec -fPIC -fwrapv \
-               -Wno-incompatible-pointer-types \
-               -D__SWITCH__=1
-
-  LDFLAGS  += -lnx -lstdc++ -lm
-
-endif
-
-
-# Linux / Other builds below
-
-  CC_CHECK := $(CC) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) -Wall -Wextra -Wno-format-security $(VERSION_CFLAGS) $(GRUCODE_CFLAGS)
-  CFLAGS := $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing -fwrapv
+@@
+-else ifeq ($(TARGET_SWITCH),1)
+-  VERSION_CFLAGS += -DUSE_GLES -DTARGET_SWITCH
+-
+-  CC_CHECK := $(CC) $(NXARCH) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) \
+-               -Wall -Wextra -Wno-format-security \
+-               -Wno-incompatible-pointer-types \
+-               $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -D__SWITCH__=1
+-
+-  CFLAGS   := $(NXARCH) $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) \
+-               $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing \
+-               -ftls-model=local-exec -fPIC -fwrapv \
+-               -Wno-incompatible-pointer-types \
+-               -D__SWITCH__=1
+-
+-  LDFLAGS  += -lnx -lstdc++ -lm
+-
+-endif
+-
+-# Linux / Other builds below
+-
+-  CC_CHECK := $(CC) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) -Wall -Wextra -Wno-format-security $(VERSION_CFLAGS) $(GRUCODE_CFLAGS)
+-  CFLAGS := $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing -fwrapv
++else ifeq ($(TARGET_SWITCH),1)
++  VERSION_CFLAGS += -DUSE_GLES -DTARGET_SWITCH
++
++  CC_CHECK := $(CC) $(NXARCH) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) \
++               -Wall -Wextra -Wno-format-security \
++               -Wno-incompatible-pointer-types \
++               $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -D__SWITCH__=1
++
++  CFLAGS   := $(NXARCH) $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) \
++               $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing \
++               -ftls-model=local-exec -fPIC -fwrapv \
++               -Wno-incompatible-pointer-types \
++               -D__SWITCH__=1
++
++  LDFLAGS  += -lnx -lstdc++ -lm
++
++else
++  # Linux / Other builds
++  CC_CHECK := $(CC) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) \
++               -Wall -Wextra -Wno-format-security $(VERSION_CFLAGS) $(GRUCODE_CFLAGS)
++  CFLAGS   := $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) \
++               $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing -fwrapv
++endif
 
 
 
