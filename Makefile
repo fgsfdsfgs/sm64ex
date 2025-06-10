@@ -582,8 +582,26 @@ else ifeq ($(TARGET_WEB),1)
   CFLAGS := $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing -fwrapv -s USE_SDL=2
 
 else ifeq ($(TARGET_SWITCH),1)
-  CC_CHECK := $(CC) $(NXARCH) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) -Wall -Wextra -Wno-format-security $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -D__SWITCH__=1
-  CFLAGS := $(NXARCH) $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing -ftls-model=local-exec -fPIC -fwrapv -D__SWITCH__=1
+  --- original
++++ patched
+@@
+-  CC_CHECK := $(CC) $(NXARCH) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) \
+-               $(INCLUDE_CFLAGS) -Wall -Wextra -Wno-format-security \
+-               $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -D__SWITCH__=1
++  CC_CHECK := $(CC) $(NXARCH) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) \
++               $(INCLUDE_CFLAGS) -Wall -Wextra -Wno-format-security \
++               -Wno-incompatible-pointer-types \
++               $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -D__SWITCH__=1
+
+-  CFLAGS   := $(NXARCH) $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) \
+-               $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing \
+-               -ftls-model=local-exec -fPIC -fwrapv -D__SWITCH__=1
++  CFLAGS   := $(NXARCH) $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) \
++               $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing \
++               -ftls-model=local-exec -fPIC -fwrapv \
++               -Wno-incompatible-pointer-types \
++               -D__SWITCH__=1
+-D__SWITCH__=1
 
 # Linux / Other builds below
 else
