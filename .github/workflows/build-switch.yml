@@ -1,44 +1,48 @@
-name: Build sm64ex for Nintendo Switch
+name: Build SM64EX for Nintendo Switch
 
 on:
-  workflow_dispatch:
   push:
-    branches: [switch]
-  pull_request:
-    branches: [switch]
+    branches: [ switch ]
+  workflow_dispatch:
 
 jobs:
   build-switch:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Set up devkitPro for Switch
+      - name: Install APT prerequisites
         run: |
-          sudo tee /etc/apt/sources.list.d/devkitpro.list <<EOF
-          deb [trusted=yes] https://apt.devkitpro.org/ stable main
-          EOF
           sudo apt-get update
-          sudo apt-get install -y devkitpro-keyring
-          sudo apt-get update
-          sudo apt-get install -y devkitA64 switch-tools
+          sudo apt-get install -y wget apt-transport-https ca-certificates gnupg lsb-release
 
-      - name: Set devkitPro environment variables
+      - name: Install devkitPro pacman
         run: |
-          echo "DEVKITPRO=/opt/devkitpro" >> $GITHUB_ENV
-          echo "DEVKITA64=/opt/devkitpro/devkitA64" >> $GITHUB_ENV
-          echo "/opt/devkitpro/tools/bin" >> $GITHUB_PATH
+          # Add devkitPro's apt repository and keyring via their installer script
+          wget https://apt.devkitpro.org/install-devkitpro-pacman
+          chmod +x install-devkitpro-pacman
+          sudo ./install-devkitpro-pacman
+        # Sets up the /opt/devkitpro pacman wrapper on Debian/Ubuntu :contentReference[oaicite:0]{index=0}
 
-      - name: Build sm64ex for Switch
+      - name: Install Nintendo Switch SDK
         run: |
-          make TARGET_SWITCH=1 -j$(nproc)
+          # Sync and install the switch-dev group (includes devkitA64, libnx, tools)
+          sudo dkp-pacman -Sy --noconfirm switch-dev
+        # Installs the predefined ‘switch-dev’ package group :contentReference[oaicite:1]{index=1}
 
-      - name: Upload Switch Build Artifacts
+      - name: Build SM64EX for Switch
+        env:
+          DEVKITPRO: /opt/devkitpro
+        run: |
+          # Ensure the toolchain is on the PATH
+          echo "/opt/devkitpro/devkitA64/bin" >> $GITHUB_PATH
+          # Invoke the Makefile target for Switch
+          make -j$(nproc) TARGET=switch
+
+      - name: Upload built .nro
         uses: actions/upload-artifact@v4
         with:
-          name: sm64ex-switch-build
-          path: |
-            build/us_nx/*.nro
-            build/us_nx/assets/**
+          name: sm64ex-switch
+          path: '*.nro'
