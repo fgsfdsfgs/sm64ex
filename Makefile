@@ -582,7 +582,7 @@ else ifeq ($(TARGET_WEB),1)
   CFLAGS := $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing -fwrapv -s USE_SDL=2
 
 else ifeq ($(TARGET_SWITCH),1)
-  --- original
+--- original
 +++ patched
 @@
 -  CC_CHECK := $(CC) $(NXARCH) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) \
