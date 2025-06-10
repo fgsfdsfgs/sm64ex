@@ -1,0 +1,44 @@
+name: Build sm64ex for Nintendo Switch
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [switch]
+  pull_request:
+    branches: [switch]
+
+jobs:
+  build-switch:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up devkitPro for Switch
+        run: |
+          sudo tee /etc/apt/sources.list.d/devkitpro.list <<EOF
+          deb [trusted=yes] https://apt.devkitpro.org/ stable main
+          EOF
+          sudo apt-get update
+          sudo apt-get install -y devkitpro-keyring
+          sudo apt-get update
+          sudo apt-get install -y devkitA64 switch-tools
+
+      - name: Set devkitPro environment variables
+        run: |
+          echo "DEVKITPRO=/opt/devkitpro" >> $GITHUB_ENV
+          echo "DEVKITA64=/opt/devkitpro/devkitA64" >> $GITHUB_ENV
+          echo "/opt/devkitpro/tools/bin" >> $GITHUB_PATH
+
+      - name: Build sm64ex for Switch
+        run: |
+          make TARGET_SWITCH=1 -j$(nproc)
+
+      - name: Upload Switch Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sm64ex-switch-build
+          path: |
+            build/us_nx/*.nro
+            build/us_nx/assets/**
