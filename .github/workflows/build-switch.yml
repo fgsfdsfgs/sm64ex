@@ -13,11 +13,19 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Install host dependencies (SDL2, etc.)
+      - name: Install host dependencies (SDL2 & OpenGL)
         run: |
           sudo apt-get update
-          # sdl2-config comes from libsdl2-dev
-          sudo apt-get install -y wget apt-transport-https ca-certificates gnupg lsb-release libsdl2-dev
+          sudo apt-get install -y \
+            wget \
+            apt-transport-https \
+            ca-certificates \
+            gnupg \
+            lsb-release \
+            libsdl2-dev \
+            libgl1-mesa-dev \
+            libglu1-mesa-dev \
+            libglew-dev
 
       - name: Install devkitPro pacman
         run: |
@@ -25,19 +33,15 @@ jobs:
           chmod +x install-devkitpro-pacman
           sudo ./install-devkitpro-pacman
 
-      - name: Install Nintendo Switch SDK + portlibs
+      - name: Install Nintendo Switch SDK + Portlibs
         run: |
-          # switch-dev = devkitA64 + libnx + switch-tools
-          # switch-portlibs = SDL2, OpenGL ES, etc. for the Switch
           sudo dkp-pacman -Sy --noconfirm switch-dev switch-portlibs
 
       - name: Build SM64EX for Switch
         env:
           DEVKITPRO: /opt/devkitpro
         run: |
-          # Add the aarch64 toolchain to PATH
           echo "/opt/devkitpro/devkitA64/bin" >> $GITHUB_PATH
-          # Now invoke the Makefile for the Switch target
           make -j$(nproc) TARGET=switch
 
       - name: Upload built .nro
