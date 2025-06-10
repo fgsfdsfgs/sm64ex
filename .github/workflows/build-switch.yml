@@ -13,7 +13,7 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Install host dependencies (SDL2 & OpenGL)
+      - name: Install host dependencies (SDL2, OpenGL, GLES, images)
         run: |
           sudo apt-get update
           sudo apt-get install -y \
@@ -22,10 +22,18 @@ jobs:
             ca-certificates \
             gnupg \
             lsb-release \
+            # SDL2 for sdl2-config
             libsdl2-dev \
+            # Desktop GL for PC-side build
             libgl1-mesa-dev \
             libglu1-mesa-dev \
-            libglew-dev
+            libglew-dev \
+            # EGL/GLES for PC-side GLES paths (USE_GLES)
+            libegl1-mesa-dev \
+            libgles2-mesa-dev \
+            # Common image libs (if SM64EX ever includes PNG/JPEG loaders)
+            libpng-dev \
+            libjpeg-dev
 
       - name: Install devkitPro pacman
         run: |
@@ -35,7 +43,9 @@ jobs:
 
       - name: Install Nintendo Switch SDK + Portlibs
         run: |
-          sudo dkp-pacman -Sy --noconfirm switch-dev switch-portlibs
+          sudo dkp-pacman -Sy --noconfirm \
+            switch-dev \
+            switch-portlibs
 
       - name: Build SM64EX for Switch
         env:
