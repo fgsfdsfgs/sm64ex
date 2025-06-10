@@ -13,32 +13,31 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Install APT prerequisites
+      - name: Install host dependencies (SDL2, etc.)
         run: |
           sudo apt-get update
-          sudo apt-get install -y wget apt-transport-https ca-certificates gnupg lsb-release
+          # sdl2-config comes from libsdl2-dev
+          sudo apt-get install -y wget apt-transport-https ca-certificates gnupg lsb-release libsdl2-dev
 
       - name: Install devkitPro pacman
         run: |
-          # Add devkitPro's apt repository and keyring via their installer script
           wget https://apt.devkitpro.org/install-devkitpro-pacman
           chmod +x install-devkitpro-pacman
           sudo ./install-devkitpro-pacman
-        # Sets up the /opt/devkitpro pacman wrapper on Debian/Ubuntu :contentReference[oaicite:0]{index=0}
 
-      - name: Install Nintendo Switch SDK
+      - name: Install Nintendo Switch SDK + portlibs
         run: |
-          # Sync and install the switch-dev group (includes devkitA64, libnx, tools)
-          sudo dkp-pacman -Sy --noconfirm switch-dev
-        # Installs the predefined ‘switch-dev’ package group :contentReference[oaicite:1]{index=1}
+          # switch-dev = devkitA64 + libnx + switch-tools
+          # switch-portlibs = SDL2, OpenGL ES, etc. for the Switch
+          sudo dkp-pacman -Sy --noconfirm switch-dev switch-portlibs
 
       - name: Build SM64EX for Switch
         env:
           DEVKITPRO: /opt/devkitpro
         run: |
-          # Ensure the toolchain is on the PATH
+          # Add the aarch64 toolchain to PATH
           echo "/opt/devkitpro/devkitA64/bin" >> $GITHUB_PATH
-          # Invoke the Makefile target for Switch
+          # Now invoke the Makefile for the Switch target
           make -j$(nproc) TARGET=switch
 
       - name: Upload built .nro
