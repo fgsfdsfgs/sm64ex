@@ -623,7 +623,7 @@ else ifeq ($(TARGET_WEB),1)
 endif
 
  
- else
+ 
    # Linux / Other builds
    CC_CHECK := $(CC) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) \
                 -Wall -Wextra -Wno-format-security $(VERSION_CFLAGS) $(GRUCODE_CFLAGS)
