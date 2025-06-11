@@ -629,7 +629,7 @@ endif
                 -Wall -Wextra -Wno-format-security $(VERSION_CFLAGS) $(GRUCODE_CFLAGS)
    CFLAGS   := $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) \
                 $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing -fwrapv
- endif
+ 
 
 
 
