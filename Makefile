@@ -587,15 +587,20 @@ else ifeq ($(TARGET_WEB),1)
    VERSION_CFLAGS += -DUSE_GLES -DTARGET_SWITCH
  
    CC_CHECK := $(CC) $(NXARCH) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) \
-                -Wall -Wextra -Wno-format-security \
-                -Wno-incompatible-pointer-types \
-                $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -D__SWITCH__=1
- 
-   CFLAGS   := $(NXARCH) $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) \
-                $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing \
-                -ftls-model=local-exec -fPIC -fwrapv \
-                -Wno-incompatible-pointer-types \
-                -D__SWITCH__=1
+             -Wall -Wextra \
+             -Wno-error=incompatible-pointer-types \
+             -Wno-error=unused-variable \
+             -Wno-error=unused-parameter \
+             $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -D__SWITCH__=1
+
+CFLAGS   := $(NXARCH) $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) \
+             $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing \
+             -ftls-model=local-exec -fPIC -fwrapv \
+             -Wno-error=incompatible-pointer-types \
+             -Wno-error=unused-variable \
+             -Wno-error=unused-parameter \
+             -D__SWITCH__=1
+
  
    LDFLAGS  += -lnx -lstdc++ -lm
  
@@ -609,15 +614,20 @@ else ifeq ($(TARGET_WEB),1)
   VERSION_CFLAGS += -DUSE_GLES -DTARGET_SWITCH
 
   CC_CHECK := $(CC) $(NXARCH) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) \
-               -Wall -Wextra -Wno-format-security \
-               -Wno-incompatible-pointer-types \
-               $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -D__SWITCH__=1
+             -Wall -Wextra \
+             -Wno-error=incompatible-pointer-types \
+             -Wno-error=unused-variable \
+             -Wno-error=unused-parameter \
+             $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -D__SWITCH__=1
 
-  CFLAGS   := $(NXARCH) $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) \
-               $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing \
-               -ftls-model=local-exec -fPIC -fwrapv \
-               -Wno-incompatible-pointer-types \
-               -D__SWITCH__=1
+CFLAGS   := $(NXARCH) $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) \
+             $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing \
+             -ftls-model=local-exec -fPIC -fwrapv \
+             -Wno-error=incompatible-pointer-types \
+             -Wno-error=unused-variable \
+             -Wno-error=unused-parameter \
+             -D__SWITCH__=1
+
 
   LDFLAGS  += -lnx -lstdc++ -lm
 endif
