@@ -1061,7 +1061,8 @@ $(BUILD_DIR)/%.o: %.cpp
 
 $(BUILD_DIR)/%.o: %.c
 	@$(CC_CHECK) $(CC_CHECK_CFLAGS) -MMD -MP -MT $@ -MF $(BUILD_DIR)/$*.d $<
-	$(CC) -c $(CFLAGS) -o $@ $<
+	$(CC) -c $(CFLAGS) -Wno-error=incompatible-pointer-types -o $@ $<
+
 
 
 $(BUILD_DIR)/%.o: $(BUILD_DIR)/%.c
