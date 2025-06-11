@@ -605,7 +605,7 @@ else ifeq ($(TARGET_WEB),1)
  
    CC_CHECK := $(CC) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) -Wall -Wextra -Wno-format-security $(VERSION_CFLAGS) $(GRUCODE_CFLAGS)
    CFLAGS := $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing -fwrapv
-else ifeq ($(TARGET_SWITCH),1)
+ ifeq ($(TARGET_SWITCH),1)
   VERSION_CFLAGS += -DUSE_GLES -DTARGET_SWITCH
 
   CC_CHECK := $(CC) $(NXARCH) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) \
