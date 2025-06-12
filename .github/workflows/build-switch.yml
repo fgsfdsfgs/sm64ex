@@ -1,0 +1,57 @@
+name: Build SM64EX for Nintendo Switch
+
+on:
+  push:
+    branches: [ switch ]
+  workflow_dispatch:
+
+jobs:
+  build-switch:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install host dependencies (SDL2, OpenGL, images)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            wget \
+            apt-transport-https \
+            ca-certificates \
+            gnupg \
+            lsb-release \
+            libsdl2-dev \
+            libgl1-mesa-dev \
+            libglu1-mesa-dev \
+            libglew-dev \
+            libegl1-mesa-dev \
+            libgles2-mesa-dev \
+            libpng-dev \
+            libjpeg-dev
+
+      - name: Install devkitPro pacman
+        run: |
+          wget https://apt.devkitpro.org/install-devkitpro-pacman
+          chmod +x install-devkitpro-pacman
+          sudo ./install-devkitpro-pacman
+
+      - name: Install Nintendo Switch SDK + Portlibs
+        run: |
+          sudo dkp-pacman -Sy --noconfirm \
+            switch-dev \
+            switch-portlibs
+
+      - name: Build SM64EX for Switch
+        env:
+          DEVKITPRO: /opt/devkitpro
+        run: |
+          echo "/opt/devkitpro/devkitA64/bin" >> $GITHUB_PATH
+          make -j$(nproc) TARGET=switch
+
+      - name: Upload built .nro
+        uses: actions/upload-artifact@v4
+        with:
+          name: sm64ex-switch
+          path: '*.nro'

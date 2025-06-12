@@ -1,3 +1,10 @@
++  # default devkitPro install prefix (overrideable by env)
++DEVKITPRO ?= /opt/devkitpro
++
++  # ensure devkitA64, devkitARM and pacman are on PATH
++export PATH := $(DEVKITPRO)/devkitA64/bin:$(DEVKITPRO)/devkitARM/bin:$(DEVKITPRO)/pacman/bin:$(PATH)
+
+$(shell mkdir -p build/us_nx)
 
 # Makefile to rebuild SM64 split image
 
@@ -581,16 +588,66 @@ else ifeq ($(TARGET_WEB),1)
   CC_CHECK := $(CC) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) -Wall -Wextra -Wno-format-security $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -s USE_SDL=2
   CFLAGS := $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing -fwrapv -s USE_SDL=2
 
-else ifeq ($(TARGET_SWITCH),1)
-  CC_CHECK := $(CC) $(NXARCH) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) -Wall -Wextra -Wno-format-security $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -D__SWITCH__=1
-  CFLAGS := $(NXARCH) $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing -ftls-model=local-exec -fPIC -fwrapv -D__SWITCH__=1
+@@
+ else ifeq ($(TARGET_SWITCH),1)
+   VERSION_CFLAGS += -DUSE_GLES -DTARGET_SWITCH
+ 
+   CC_CHECK := $(CC) $(NXARCH) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) \
+             -Wall -Wextra \
+             -Wno-error=incompatible-pointer-types \
+             -Wno-error=unused-variable \
+             -Wno-error=unused-parameter \
+             $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -D__SWITCH__=1
 
-# Linux / Other builds below
-else
-  CC_CHECK := $(CC) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) -Wall -Wextra -Wno-format-security $(VERSION_CFLAGS) $(GRUCODE_CFLAGS)
-  CFLAGS := $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing -fwrapv
+CFLAGS   := $(NXARCH) $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) \
+             $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing \
+             -ftls-model=local-exec -fPIC -fwrapv \
+             -Wno-error=incompatible-pointer-types \
+             -Wno-error=unused-variable \
+             -Wno-error=unused-parameter \
+             -D__SWITCH__=1
 
+ 
+   LDFLAGS  += -lnx -lstdc++ -lm
+ 
+ endif
+  
+ # Linux / Other builds below
+ 
+   CC_CHECK := $(CC) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) -Wall -Wextra -Wno-format-security $(VERSION_CFLAGS) $(GRUCODE_CFLAGS)
+   CFLAGS := $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing -fwrapv
+ ifeq ($(TARGET_SWITCH),1)
+  VERSION_CFLAGS += -DUSE_GLES -DTARGET_SWITCH
+
+  CC_CHECK := $(CC) $(NXARCH) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) \
+             -Wall -Wextra \
+             -Wno-error=incompatible-pointer-types \
+             -Wno-error=unused-variable \
+             -Wno-error=unused-parameter \
+             $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -D__SWITCH__=1
+
+CFLAGS   := $(NXARCH) $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) \
+             $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing \
+             -ftls-model=local-exec -fPIC -fwrapv \
+             -Wno-error=incompatible-pointer-types \
+             -Wno-error=unused-variable \
+             -Wno-error=unused-parameter \
+             -D__SWITCH__=1
+
+
+  LDFLAGS  += -lnx -lstdc++ -lm
 endif
+
+ 
+ 
+   # Linux / Other builds
+   CC_CHECK := $(CC) -fsyntax-only -fsigned-char $(BACKEND_CFLAGS) $(INCLUDE_CFLAGS) \
+                -Wall -Wextra -Wno-format-security $(VERSION_CFLAGS) $(GRUCODE_CFLAGS)
+   CFLAGS   := $(OPT_FLAGS) $(INCLUDE_CFLAGS) $(BACKEND_CFLAGS) \
+                $(VERSION_CFLAGS) $(GRUCODE_CFLAGS) -fno-strict-aliasing -fwrapv
+ 
+
+
 
 # Check for enhancement options
 
@@ -1020,7 +1077,8 @@ $(BUILD_DIR)/%.o: %.cpp
 
 $(BUILD_DIR)/%.o: %.c
 	@$(CC_CHECK) $(CC_CHECK_CFLAGS) -MMD -MP -MT $@ -MF $(BUILD_DIR)/$*.d $<
-	$(CC) -c $(CFLAGS) -o $@ $<
+	$(CC) -c $(CFLAGS) -Wno-error=incompatible-pointer-types -o $@ $<
+
 
 
 $(BUILD_DIR)/%.o: $(BUILD_DIR)/%.c
@@ -1062,3 +1120,4 @@ MAKEFLAGS += --no-builtin-rules
 -include $(DEP_FILES)
 
 print-% : ; $(info $* is a $(flavor $*) variable set to [$($*)]) @true
+
