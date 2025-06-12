@@ -1,3 +1,9 @@
++  # default devkitPro install prefix (overrideable by env)
++DEVKITPRO ?= /opt/devkitpro
++
++  # ensure devkitA64, devkitARM and pacman are on PATH
++export PATH := $(DEVKITPRO)/devkitA64/bin:$(DEVKITPRO)/devkitARM/bin:$(DEVKITPRO)/pacman/bin:$(PATH)
+
 $(shell mkdir -p build/us_nx)
 
 # Makefile to rebuild SM64 split image
