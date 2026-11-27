@@ -58,6 +58,11 @@ static struct GfxRenderingAPI *rendering_api;
 
 extern void gfx_run(Gfx *commands);
 extern void thread5_game_loop(void *arg);
+
+// Greeny achievements (src/pc/greeny_sm64.c)
+extern void greeny_sm64_begin(void);
+extern void greeny_sm64_update(void);
+extern void greeny_sm64_end(void);
 extern void create_next_audio_buffer(s16 *samples, u32 num_samples);
 void game_loop_one_iteration(void);
 
@@ -92,6 +97,7 @@ void produce_one_frame(void) {
     set_sequence_player_volume(SEQ_PLAYER_ENV, (f32)configEnvVolume / 127.0f * master_mod);
 
     game_loop_one_iteration();
+    greeny_sm64_update();
     thread6_rumble_loop(NULL);
 
     int samples_left = audio_api->buffered();
@@ -124,6 +130,7 @@ void game_deinit(void) {
     discord_shutdown();
 #endif
     configfile_save(configfile_name());
+    greeny_sm64_end();
     controller_shutdown();
     audio_shutdown();
     gfx_shutdown();
@@ -237,6 +244,7 @@ void main_func(void) {
     sound_init();
 
     thread5_game_loop(NULL);
+    greeny_sm64_begin();
 
     inited = true;
 
