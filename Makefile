@@ -447,8 +447,9 @@ ifeq ($(TARGET_SWITCH),1)
   ifeq ($(strip $(DEVKITPRO)),)
     $(error "Please set DEVKITPRO in your environment. export DEVKITPRO=<path to>/devkitpro")
   endif
-  export PATH := $(DEVKITPRO)/devkitA64/bin:$(PATH)
   PORTLIBS ?= $(DEVKITPRO)/portlibs/switch
+  # sdl2-config lives in portlibs/switch/bin; current devkitPro images don't put it on PATH
+  export PATH := $(PORTLIBS)/bin:$(DEVKITPRO)/devkitA64/bin:$(PATH)
   LIBNX ?= $(DEVKITPRO)/libnx
   CROSS ?= aarch64-none-elf-
   SDLCROSS :=
@@ -678,7 +679,7 @@ else ifeq ($(OSX_BUILD),1)
   LDFLAGS := -lm $(BACKEND_LDFLAGS) -no-pie -lpthread
 
 else ifeq ($(TARGET_SWITCH),1)
-  LDFLAGS := -specs=$(LIBNX)/switch.specs $(NXARCH) $(OPT_FLAGS) -no-pie -L$(LIBNX)/lib $(BACKEND_LDFLAGS) -lstdc++ -lnx -lm
+  LDFLAGS := -specs=$(LIBNX)/switch.specs $(NXARCH) $(OPT_FLAGS) -no-pie -L$(PORTLIBS)/lib -L$(LIBNX)/lib $(BACKEND_LDFLAGS) -lstdc++ -lnx -lm
 
 else
   LDFLAGS := $(BITS) -march=$(TARGET_ARCH) -lm $(BACKEND_LDFLAGS) -no-pie -lpthread
