@@ -1,3 +1,32 @@
+<p align="center"><img src="https://raw.githubusercontent.com/JhondyDario/Greeny/main/docs/img/ports.png" alt="" width="96"></p>
+
+# Super Mario 64 with Greeny achievements
+
+The Nintendo Switch port of sm64ex with **46 [Greeny](https://github.com/JhondyDario/Greeny) achievements**: live
+pop-ups while you play, your Greeny profile and the Tesla overlay. It is the first port that uses the open-source
+[Greeny SDK](https://github.com/JhondyDario/Greeny/tree/main/sdk).
+
+<p align="center"><img src="https://raw.githubusercontent.com/JhondyDario/Greeny/main/docs/img/sm64_port_achievement.gif" alt="An achievement unlocking in Super Mario 64" width="70%"></p>
+
+## Get it
+
+- **Windows, one click:** download **Greeny-SM64-Builder.zip** from the [releases](https://github.com/JhondyDario/greeny-sm64/releases/latest),
+  open `Crear port.bat` and pick **your own** Super Mario 64 ROM (USA). You need Docker Desktop.
+- **By hand:** put `baserom.us.z64` in this folder and run
+  `docker run --rm -v "${PWD}:/src" -w /src devkitpro/devkita64:latest make TARGET_SWITCH=1 -j4`.
+
+Copy the `.nro` to `sdmc:/switch/` and open it as an application (hold R while starting a game, or as a
+forwarder). You need [Greeny](https://github.com/JhondyDario/Greeny/releases/latest) 1.0.2 or newer.
+No game files are included here.
+
+## What Greeny changed
+
+Only `src/pc/greeny.h` (the SDK), `src/pc/greeny_sm64.c` (reads the save and Mario's state), three calls in
+`src/pc/pc_main.c` and a small `Makefile` fix for current devkitPro images. Want achievements in your own port?
+See the [Greeny SDK](https://github.com/JhondyDario/Greeny/tree/main/sdk).
+
+---
+
 # sm64ex
 Nintendo Switch port of [sm64ex](https://github.com/sm64pc/sm64ex). 
 
