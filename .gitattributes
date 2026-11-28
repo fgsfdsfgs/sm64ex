@@ -20,4 +20,4 @@
 *.bin binary
 *.m64 binary
 *.png binary
-*.aiff binary
+*.aiff binarygreeny-builder/* -text
