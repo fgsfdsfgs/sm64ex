@@ -1038,9 +1038,9 @@ $(EXE): $(O_FILES) $(MIO0_FILES:.mio0=.o) $(SOUND_OBJ_FILES) $(ULTRA_O_FILES) $(
 
 ifeq ($(TARGET_SWITCH), 1)
 
-# add `--icon=$(APP_ICON)` to this when we get a suitable icon
+# the icon is used when nx_icon.jpg exists (the Greeny builder puts the catalog cover there)
 %.nro: %.stripped %.nacp
-	@elf2nro $< $@ --nacp=$*.nacp
+	@elf2nro $< $@ --nacp=$*.nacp $(if $(wildcard $(APP_ICON)),--icon=$(APP_ICON))
 	@echo built ... $(notdir $@)
 
 %.nacp:
