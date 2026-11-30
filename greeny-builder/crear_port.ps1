@@ -106,6 +106,26 @@ if (-not (Test-Path (Join-Path $Src 'Makefile'))) { Fail (T 'El código bajado e
 [System.IO.File]::WriteAllBytes((Join-Path $Src 'baserom.us.z64'), $rom)
 $rom = $null
 
+# the game's cover from the Greeny catalog, as the homebrew menu icon (optional)
+try {
+    $api = 'https://mlwzlirkjgpyyldbtoci.supabase.co'
+    $key = 'sb_publishable_r4Y8LjTEzu7A2Z9ecr2hEw_Jr-OT8RC'   # public by design (the website uses it too)
+    $row = Invoke-RestMethod -Uri "$api/rest/v1/games?select=cover_path&title_id=eq.0500000000000001" -Headers @{ apikey = $key } -UseBasicParsing
+    if ($row -and $row[0].cover_path) {
+        $tmp = Join-Path $Work 'cover.tmp'
+        Invoke-WebRequest -Uri "$api/storage/v1/object/public/covers/$($row[0].cover_path)" -OutFile $tmp -UseBasicParsing
+        Add-Type -AssemblyName System.Drawing
+        $img = [System.Drawing.Image]::FromFile($tmp)
+        $bmp = New-Object System.Drawing.Bitmap 256, 256
+        $g = [System.Drawing.Graphics]::FromImage($bmp)
+        $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+        $g.DrawImage($img, 0, 0, 256, 256)
+        $bmp.Save((Join-Path $Src 'nx_icon.jpg'), [System.Drawing.Imaging.ImageFormat]::Jpeg)
+        $g.Dispose(); $bmp.Dispose(); $img.Dispose()
+        Remove-Item $tmp -ErrorAction SilentlyContinue
+    }
+} catch { }   # without the cover the port keeps the default icon
+
 # ---------- 4. Build ----------
 Say (T '[4/5] Compilando: la primera vez baja ~1 GB de herramientas y tarda entre 10 y 20 minutos...' `
        '[4/5] Building: the first time it downloads ~1 GB of tools and takes 10 to 20 minutes...') 'Cyan'
