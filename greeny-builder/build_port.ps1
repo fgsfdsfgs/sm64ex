@@ -16,7 +16,7 @@ $Zip      = Join-Path $Work 'source.zip'
 $SourceUrl = 'https://github.com/JhondyDario/greeny-sm64/archive/refs/heads/greeny.zip'
 $Image    = 'devkitpro/devkita64:latest'
 $GoodSha1 = '9bef1128717f958171a4afac3ed78ee2bb4e86ce'   # Super Mario 64 (USA)
-$OutName  = 'Super Mario 64 (Greeny).nro'
+$OutName  = 'sm64'   # folder and .nro name: no spaces, some HOME menu forwarders cut the path at the first space
 
 function Say($text, $color = 'Gray') { Write-Host $text -ForegroundColor $color }
 function Fail($text) {
@@ -142,12 +142,16 @@ if ($built -ne 0 -or -not (Test-Path $nro)) {
 
 # ---------- 5. Done ----------
 Say (T '[5/5] Listo.' '[5/5] Done.') 'Cyan'
-$out = Join-Path $Here $OutName
+$dir = Join-Path $Here $OutName
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+$out = Join-Path $dir "$OutName.nro"
 Copy-Item -Force $nro $out
 Remove-Item -Force (Join-Path $Src 'baserom.us.z64')   # your ROM is not kept anywhere else
 Say ''
 Say (T "  Tu port: $out" "  Your port: $out") 'Green'
-Say (T '  Cópialo a sdmc:/switch/ y ábrelo manteniendo R al abrir un juego (no desde el Álbum).' `
-       '  Copy it to sdmc:/switch/ and open it holding R while starting a game (not from the Album).')
+Say (T '  Copia la carpeta sm64 entera a sdmc:/switch/ (queda sdmc:/switch/sm64/sm64.nro) y ábrelo manteniendo R al abrir un juego (no desde el Álbum).' `
+       '  Copy the whole sm64 folder to sdmc:/switch/ (it ends up as sdmc:/switch/sm64/sm64.nro) and open it holding R while starting a game (not from the Album).')
+Say (T '  No le cambies el nombre: sin espacios, los forwarders del menú HOME lo abren bien.' `
+       "  Don't rename it: without spaces, HOME menu forwarders open it fine.")
 Say (T '  Necesitas Greeny 1.0.2 o más nuevo en la consola.' '  You need Greeny 1.0.2 or newer on the console.')
 Start-Process explorer.exe "/select,`"$out`""

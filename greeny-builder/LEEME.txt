@@ -10,7 +10,8 @@ Como se usa
   1. Doble clic en "Build port.bat".
   2. Elige tu ROM. Se convierte sola a .z64 y se comprueba que sea la correcta.
   3. Espera: la primera vez baja ~1 GB de herramientas y tarda entre 10 y 20 minutos.
-  4. Sale "Super Mario 64 (Greeny).nro" en esta carpeta. Copialo a sdmc:/switch/ en la SD.
+  4. Sale la carpeta "sm64" aqui mismo. Copiala entera a sdmc:/switch/ (queda sdmc:/switch/sm64/sm64.nro).
+     No le cambies el nombre: sin espacios ni parentesis, los forwarders del menu HOME lo abren bien.
   5. Abrelo manteniendo R al abrir cualquier juego (o como forwarder). Desde el Album no funcionan los logros.
 
 Tu ROM no se sube a ningun sitio: se usa solo en tu PC y se borra de la carpeta de trabajo al terminar.

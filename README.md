@@ -15,7 +15,8 @@ pop-ups while you play, your Greeny profile and the Tesla overlay. It is the fir
 - **By hand:** put `baserom.us.z64` in this folder and run
   `docker run --rm -v "${PWD}:/src" -w /src devkitpro/devkita64:latest make TARGET_SWITCH=1 -j4`.
 
-Copy the `.nro` to `sdmc:/switch/` and open it as an application (hold R while starting a game, or as a
+Copy the `.nro` to `sdmc:/switch/sm64/sm64.nro` (its own folder, no spaces or parentheses in the name: some HOME menu
+forwarders cut the path at the first space) and open it as an application (hold R while starting a game, or as a
 forwarder). You need [Greeny](https://github.com/JhondyDario/Greeny/releases/latest) 1.0.2 or newer.
 No game files are included here.
 
