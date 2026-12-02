@@ -7,7 +7,7 @@ Que necesitas
   3. Greeny 1.0.2 o mas nuevo en tu Switch.
 
 Como se usa
-  1. Doble clic en "Crear port.bat".
+  1. Doble clic en "Build port.bat".
   2. Elige tu ROM. Se convierte sola a .z64 y se comprueba que sea la correcta.
   3. Espera: la primera vez baja ~1 GB de herramientas y tarda entre 10 y 20 minutos.
   4. Sale "Super Mario 64 (Greeny).nro" en esta carpeta. Copialo a sdmc:/switch/ en la SD.
@@ -15,18 +15,4 @@ Como se usa
 
 Tu ROM no se sube a ningun sitio: se usa solo en tu PC y se borra de la carpeta de trabajo al terminar.
 
----------------------------------------------------------------------------------------------------
-
-What you need
-  1. Windows 10 or 11 with Docker Desktop (free).
-  2. YOUR OWN copy of Super Mario 64 (USA) as .z64, .n64 or .v64. We can't give you one.
-  3. Greeny 1.0.2 or newer on your Switch.
-
-How to use it
-  1. Double-click "Crear port.bat".
-  2. Pick your ROM. It is converted to .z64 and checked automatically.
-  3. Wait: the first time it downloads ~1 GB of tools and takes 10 to 20 minutes.
-  4. "Super Mario 64 (Greeny).nro" appears in this folder. Copy it to sdmc:/switch/ on the SD card.
-  5. Open it holding R while starting any game (or as a forwarder). Achievements don't work from the Album.
-
-Your ROM is never uploaded anywhere: it is only used on your PC and removed from the work folder at the end.
+English: see README.txt

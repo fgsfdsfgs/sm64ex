@@ -11,7 +11,7 @@ pop-ups while you play, your Greeny profile and the Tesla overlay. It is the fir
 ## Get it
 
 - **Windows, one click:** download **Greeny-SM64-Builder.zip** from the [releases](https://github.com/JhondyDario/greeny-sm64/releases/latest),
-  open `Crear port.bat` and pick **your own** Super Mario 64 ROM (USA). You need Docker Desktop.
+  open `Build port.bat` and pick **your own** Super Mario 64 ROM (USA). You need Docker Desktop.
 - **By hand:** put `baserom.us.z64` in this folder and run
   `docker run --rm -v "${PWD}:/src" -w /src devkitpro/devkita64:latest make TARGET_SWITCH=1 -j4`.
 
