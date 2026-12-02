@@ -140,6 +140,11 @@ TARGET := sm64.$(VERSION)
 VERSION_CFLAGS := -D$(VERSION_DEF) -D_LANGUAGE_C
 VERSION_ASFLAGS := --defsym $(VERSION_DEF)=1
 
+# Bytes as a C list ("0xAB,0x5,..."), like hexdump -v -e '1/1 "0x%X,"' but with od, which every image has
+# (current devkitPro images don't ship hexdump).
+# $(BIN2C) reads stdin: use it as "$(BIN2C) < file" (the input goes to od) or "cmd | $(BIN2C)".
+BIN2C := { od -An -v -tx1 | tr -s ' \n' '\n\n' | sed '/^$$/d;s/^0*\(.\)/\1/;s/^/0x/;s/$$/,/' | tr -d '\n' | tr 'abcdef' 'ABCDEF'; }
+
 # Stuff for showing the git hash in the intro on nightly builds
 # From https://stackoverflow.com/questions/44038428/include-git-commit-hash-and-or-branch-name-in-c-c-source
 # 2>/dev/null: the Greeny builder downloads a zip with no .git, so git would print "not a git repository"
@@ -877,7 +882,7 @@ $(BUILD_DIR)/%: %.png
 endif
 
 $(BUILD_DIR)/%.inc.c: $(BUILD_DIR)/% %.png
-	hexdump -v -e '1/1 "0x%X,"' $< > $@
+	$(BIN2C) < $< > $@
 	echo >> $@
 
 ifeq ($(EXTERNAL_DATA),0)
@@ -939,12 +944,12 @@ $(SOUND_BIN_DIR)/%.o: $(SOUND_BIN_DIR)/%.s
 ifeq ($(EXTERNAL_DATA),1)
 
 $(SOUND_BIN_DIR)/%.inc.c: $(SOUND_BIN_DIR)/%
-	$(ZEROTERM) "$(patsubst $(BUILD_DIR)/%,%,$^)" | hexdump -v -e '1/1 "0x%X,"' > $@
+	$(ZEROTERM) "$(patsubst $(BUILD_DIR)/%,%,$^)" | $(BIN2C) > $@
 
 else
 
 $(SOUND_BIN_DIR)/%.inc.c: $(SOUND_BIN_DIR)/%
-	hexdump -v -e '1/1 "0x%X,"' $< > $@
+	$(BIN2C) < $< > $@
 	echo >> $@
 
 endif
