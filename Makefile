@@ -142,7 +142,7 @@ VERSION_ASFLAGS := --defsym $(VERSION_DEF)=1
 
 # Stuff for showing the git hash in the intro on nightly builds
 # From https://stackoverflow.com/questions/44038428/include-git-commit-hash-and-or-branch-name-in-c-c-source
-ifeq ($(shell git rev-parse --abbrev-ref HEAD),nightly)
+ifeq ($(shell git rev-parse --abbrev-ref HEAD 2>/dev/null),nightly) # 2>/dev/null: the builder downloads a zip with no .git
   GIT_HASH=`git rev-parse --short HEAD`
   COMPILE_TIME=`date -u +'%Y-%m-%d %H:%M:%S UTC'`
   VERSION_CFLAGS += -DNIGHTLY -DGIT_HASH="\"$(GIT_HASH)\"" -DCOMPILE_TIME="\"$(COMPILE_TIME)\""
