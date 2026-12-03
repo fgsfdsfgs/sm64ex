@@ -21,3 +21,4 @@
 *.m64 binary
 *.png binary
 *.aiff binary
+greeny-builder/* -text
